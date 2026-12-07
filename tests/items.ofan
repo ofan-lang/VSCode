@@ -1,0 +1,44 @@
+# SYNTAX TEST "source.ofan" "items and keywords"
+
+@derive(Debug)
+# <- punctuation.definition.attribute.ofan
+#^^^^^^ entity.name.function.attribute.ofan
+pub struct Point { x: f32, y: f32 }
+# <- storage.modifier.ofan
+#   ^^^^^^ storage.type.ofan
+#          ^^^^^ entity.name.type.ofan
+#                     ^^^ support.type.primitive.ofan
+
+fn first<r1>(p: &Parser<r1>) -> &r1 str {
+# <- storage.type.ofan
+#  ^^^^^ entity.name.function.ofan
+#                            ^^ keyword.operator.arrow.ofan
+}
+
+fn sum<T needs Add>(xs: &[T]) -> T { }
+#        ^^^^^ keyword.other.ofan
+
+let grid: [64 of u8] = [64 of 0];
+#             ^^ keyword.other.ofan
+
+let p = Point::new(1.0, 2.0);
+#            ^^ keyword.operator.path.ofan
+
+let w = a +% b;
+#         ^^ keyword.operator.arithmetic.wrapping.ofan
+let s = a +| b;
+#         ^^ keyword.operator.arithmetic.saturating.ofan
+
+extern "C" {
+    safe fn abs(x: i32) -> i32;
+#   ^^^^ storage.modifier.contextual.ofan
+}
+
+let ptr = &raw mut value;
+#          ^^^ storage.modifier.contextual.ofan
+
+match dir {
+# <- keyword.control.ofan
+    Direction::North => 0,
+#                    ^^ keyword.operator.arrow.ofan
+}

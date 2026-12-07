@@ -1,0 +1,418 @@
+{
+  "name": "Ofan",
+  "scopeName": "source.ofan",
+  "fileTypes": [
+    "ofan"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#attributes"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "include": "#comment-doc-block"
+        },
+        {
+          "include": "#comment-block"
+        },
+        {
+          "include": "#comment-doc-line"
+        },
+        {
+          "include": "#comment-line"
+        }
+      ]
+    },
+    "comment-doc-block": {
+      "name": "comment.block.documentation.ofan",
+      "begin": "^\\s*(###)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.begin.ofan"
+        }
+      },
+      "end": "^\\s*(###)\\s*$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.end.ofan"
+        }
+      }
+    },
+    "comment-block": {
+      "name": "comment.block.ofan",
+      "begin": "^\\s*(##)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.begin.ofan"
+        }
+      },
+      "end": "^\\s*(##)\\s*$",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.comment.end.ofan"
+        }
+      }
+    },
+    "comment-doc-line": {
+      "name": "comment.line.documentation.ofan",
+      "match": "(###)(?!#)(.*)$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.ofan"
+        }
+      }
+    },
+    "comment-line": {
+      "name": "comment.line.number-sign.ofan",
+      "match": "(#+)(.*)$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.ofan"
+        }
+      }
+    },
+    "attributes": {
+      "match": "(@)([A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)*)",
+      "name": "meta.attribute.ofan",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.attribute.ofan"
+        },
+        "2": {
+          "name": "entity.name.function.attribute.ofan"
+        }
+      }
+    },
+    "strings": {
+      "patterns": [
+        {
+          "include": "#string-format"
+        },
+        {
+          "include": "#string-plain"
+        },
+        {
+          "include": "#string-raw"
+        },
+        {
+          "include": "#char"
+        }
+      ]
+    },
+    "escapes": {
+      "name": "constant.character.escape.ofan",
+      "match": "\\\\(?:[nrt0\\\\\"']|u\\{[0-9A-Fa-f]{1,6}\\})"
+    },
+    "string-plain": {
+      "name": "string.quoted.double.ofan",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.ofan"
+        }
+      },
+      "end": "\"|$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.ofan"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#escapes"
+        }
+      ]
+    },
+    "string-format": {
+      "name": "string.quoted.double.format.ofan",
+      "begin": "\\b(f)(\")",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.string.ofan"
+        },
+        "2": {
+          "name": "punctuation.definition.string.begin.ofan"
+        }
+      },
+      "end": "\"|$",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.ofan"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#escapes"
+        },
+        {
+          "name": "constant.character.escape.brace.ofan",
+          "match": "\\{\\{|\\}\\}"
+        },
+        {
+          "name": "meta.interpolation.ofan",
+          "begin": "\\{",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.ofan"
+            }
+          },
+          "end": "\\}|(?=\")",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.end.ofan"
+            }
+          },
+          "contentName": "source.ofan.embedded",
+          "patterns": [
+            {
+              "name": "meta.format-spec.ofan",
+              "match": ":[^}\"]*"
+            },
+            {
+              "include": "#numbers"
+            },
+            {
+              "include": "#keywords"
+            },
+            {
+              "include": "#types"
+            },
+            {
+              "include": "#functions"
+            },
+            {
+              "include": "#operators"
+            },
+            {
+              "include": "#punctuation"
+            }
+          ]
+        }
+      ]
+    },
+    "string-raw": {
+      "name": "string.quoted.other.raw.ofan",
+      "begin": "`",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.ofan"
+        }
+      },
+      "end": "`",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.ofan"
+        }
+      }
+    },
+    "char": {
+      "name": "string.quoted.single.ofan",
+      "match": "(')([^'\\\\\\n]|\\\\(?:[nrt0\\\\\"']|u\\{[0-9A-Fa-f]{1,6}\\}))(')",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.char.begin.ofan"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#escapes"
+            }
+          ]
+        },
+        "3": {
+          "name": "punctuation.definition.char.end.ofan"
+        }
+      }
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.ofan",
+          "match": "\\b[0-9](?:_?[0-9])*\\.[0-9](?:_?[0-9])*(?:e[+-]?[0-9](?:_?[0-9])*)?\\b"
+        },
+        {
+          "name": "constant.numeric.hex.ofan",
+          "match": "\\b0x[0-9A-Fa-f](?:_?[0-9A-Fa-f])*\\b"
+        },
+        {
+          "name": "constant.numeric.binary.ofan",
+          "match": "\\b0b[01](?:_?[01])*\\b"
+        },
+        {
+          "name": "constant.numeric.integer.ofan",
+          "match": "\\b[0-9](?:_?[0-9])*\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.ofan",
+          "match": "\\b(if|else|while|for|in|loop|match|return|break|continue|async|await|yield)\\b"
+        },
+        {
+          "name": "storage.type.ofan",
+          "match": "\\b(fn|let|const|static|struct|enum|trait|impl|mod|alias|extern)\\b"
+        },
+        {
+          "name": "storage.modifier.ofan",
+          "match": "\\b(pub|priv|mut|copy|move|unsafe|dyn)\\b"
+        },
+        {
+          "name": "storage.modifier.contextual.ofan",
+          "match": "\\b(safe)\\b(?=\\s+fn\\b)|(?<=&)(raw)\\b(?=\\s+(?:const|mut)\\b)"
+        },
+        {
+          "name": "keyword.other.ofan",
+          "match": "\\b(use|on|needs|with|of|derive|as)\\b"
+        },
+        {
+          "name": "constant.language.ofan",
+          "match": "\\b(true|false|void)\\b"
+        },
+        {
+          "name": "variable.language.self.ofan",
+          "match": "\\bself\\b"
+        },
+        {
+          "name": "entity.name.type.self.ofan",
+          "match": "\\bSelf\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.ofan",
+          "match": "\\b(i8|i16|i32|i64|isize|u8|u16|u32|u64|usize|f32|f64|bool|char|str|never)\\b"
+        },
+        {
+          "name": "entity.name.type.ofan",
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "\\b(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.ofan"
+            },
+            "2": {
+              "name": "entity.name.function.ofan"
+            }
+          }
+        },
+        {
+          "name": "entity.name.function.call.ofan",
+          "match": "\\b[a-z_][A-Za-z0-9_]*(?=\\s*(?:::<[^>]*>)?\\()"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.path.ofan",
+          "match": "::"
+        },
+        {
+          "name": "keyword.operator.arrow.ofan",
+          "match": "->|=>"
+        },
+        {
+          "name": "keyword.operator.range.ofan",
+          "match": "\\.\\.=?"
+        },
+        {
+          "name": "keyword.operator.assignment.compound.ofan",
+          "match": "(?:[+\\-*][%|]|<<|>>|[+\\-*/%&|^])="
+        },
+        {
+          "name": "keyword.operator.arithmetic.wrapping.ofan",
+          "match": "[+\\-*]%"
+        },
+        {
+          "name": "keyword.operator.arithmetic.saturating.ofan",
+          "match": "[+\\-*]\\|(?!\\|)"
+        },
+        {
+          "name": "keyword.operator.comparison.ofan",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.logical.ofan",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.bitwise.ofan",
+          "match": "<<|>>|[&|^~]"
+        },
+        {
+          "name": "keyword.operator.arithmetic.ofan",
+          "match": "[+\\-*/%]"
+        },
+        {
+          "name": "keyword.operator.assignment.ofan",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.question.ofan",
+          "match": "\\?"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.ofan",
+          "match": "[,;:]"
+        },
+        {
+          "name": "punctuation.accessor.ofan",
+          "match": "\\."
+        },
+        {
+          "name": "punctuation.section.braces.ofan",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.section.brackets.ofan",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.section.parens.ofan",
+          "match": "[()]"
+        }
+      ]
+    }
+  }
+}

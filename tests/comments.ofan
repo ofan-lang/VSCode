@@ -1,0 +1,36 @@
+# SYNTAX TEST "source.ofan" "comments"
+
+# a line comment
+# <- comment.line.number-sign.ofan
+#   ^ comment.line.number-sign.ofan
+
+## a line comment written with two markers
+# <- comment.line.number-sign.ofan
+#    ^ comment.line.number-sign.ofan
+
+#####
+# <- comment.line.number-sign.ofan
+
+### Adds two numbers.
+# <- comment.line.documentation.ofan
+#     ^ comment.line.documentation.ofan
+
+##
+# <- punctuation.definition.comment.begin.ofan
+a block comment
+# <- comment.block.ofan
+let x = 1;
+# <- comment.block.ofan
+##
+# <- punctuation.definition.comment.end.ofan
+
+###
+# <- punctuation.definition.comment.begin.ofan
+Doc block text.
+# <- comment.block.documentation.ofan
+###
+# <- punctuation.definition.comment.end.ofan
+
+let y = 2;  # trailing
+# <- storage.type.ofan
+#           ^ comment.line.number-sign.ofan

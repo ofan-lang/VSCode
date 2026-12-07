@@ -1,0 +1,31 @@
+# SYNTAX TEST "source.ofan" "literals"
+
+let a = 1_000;
+#       ^^^^^ constant.numeric.integer.ofan
+let b = 0xFF_FF;
+#       ^^^^^^^ constant.numeric.hex.ofan
+let c = 0b1010;
+#       ^^^^^^ constant.numeric.binary.ofan
+let d = 6.674e-11;
+#       ^^^^^^^^^ constant.numeric.float.ofan
+let e = "tab\t # not a comment";
+#       ^ string.quoted.double.ofan
+#           ^^ constant.character.escape.ofan
+#              ^ - comment.line.number-sign.ofan
+let f = 'a';
+#       ^^^ string.quoted.single.ofan
+let g = '\u{7B}';
+#        ^^^^^^ constant.character.escape.ofan
+let h = f"total: {sum(xs):>6} {{literal}}";
+#       ^ storage.type.string.ofan
+#                ^ punctuation.section.interpolation.begin.ofan
+#                 ^^^ entity.name.function.call.ofan
+#                        ^^^ meta.format-spec.ofan
+#                             ^^ constant.character.escape.brace.ofan
+let i = `raw "text"
+#       ^ string.quoted.other.raw.ofan
+##
+# <- string.quoted.other.raw.ofan
+`;
+let j = void;
+#       ^^^^ constant.language.ofan
